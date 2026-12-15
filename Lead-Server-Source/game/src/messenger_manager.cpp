@@ -50,7 +50,7 @@ void MessengerManager::Login(MessengerManager::keyA account)
 		return;
 
 	DBManager::instance().FuncQuery(std::bind(&MessengerManager::LoadList, this, std::placeholders::_1),
-			"SELECT account, companion FROM messenger_list%s WHERE account='%s'", get_table_postfix(), account.c_str());
+			"SELECT account, companion FROM messenger_list%s WHERE account='%s'", get_table_postfix(), __escaped_account);
 
 	m_set_loginAccount.insert(account);
 }
@@ -223,7 +223,7 @@ void MessengerManager::RemoveFromList(MessengerManager::keyA account, MessengerM
 
 	sys_log(1, "Messenger Remove %s %s", account.c_str(), companion.c_str());
 	DBManager::instance().Query("DELETE FROM messenger_list%s WHERE account='%s' AND companion = '%s'",
-			get_table_postfix(), account.c_str(), companion.c_str());
+			get_table_postfix(), __escaped_account, __escaped_companion);
 
 	__RemoveFromList(account, companion);
 
@@ -245,7 +245,7 @@ void MessengerManager::RemoveAllList(keyA account)
 
 	/* SQL Data delete */
 	DBManager::instance().Query("DELETE FROM messenger_list%s WHERE account='%s' OR companion='%s'",
-			get_table_postfix(), account.c_str(), account.c_str());
+			get_table_postfix(), __escaped_account, __escaped_account);
 
 	/* Delete the list I have */
 	for (std::set<keyT>::iterator iter = company.begin();
