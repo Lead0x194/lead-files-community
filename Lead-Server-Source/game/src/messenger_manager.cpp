@@ -198,12 +198,13 @@ void MessengerManager::AddToList(MessengerManager::keyA account, MessengerManage
 		return;
 
 	DBManager::instance().EscapeString(__escaped_account, sizeof(__escaped_account), account.c_str(), account.size());
-	if (account.compare(__escaped_account))
+	DBManager::instance().EscapeString(__escaped_companion, sizeof(__escaped_companion), companion.c_str(), companion.size());
+	if (account.compare(__escaped_account) || companion.compare(__escaped_companion))
 		return;
 
 	sys_log(0, "Messenger Add %s %s", account.c_str(), companion.c_str());
-	DBManager::instance().Query("INSERT INTO messenger_list%s VALUES ('%s', '%s')", 
-			get_table_postfix(), account.c_str(), companion.c_str());
+	DBManager::instance().Query("INSERT INTO messenger_list%s VALUES ('%s', '%s')",
+			get_table_postfix(), __escaped_account, __escaped_companion);
 
 	__AddToList(account, companion);
 
