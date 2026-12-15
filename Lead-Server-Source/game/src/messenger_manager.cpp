@@ -7,7 +7,6 @@
 #include "log.h"
 #include "config.h"
 #include "p2p.h"
-#include "crc32.h"
 #include "char.h"
 #include "char_manager.h"
 #include "questmanager.h"
@@ -132,34 +131,18 @@ void MessengerManager::RequestToAdd(LPCHARACTER ch, LPCHARACTER target)
 	if (quest::CQuestManager::instance().GetPCForce(target->GetPlayerID())->IsRunning() == true)
 		return;
 
-	DWORD dw1 = GetCRC32(ch->GetName(), strlen(ch->GetName()));
-	DWORD dw2 = GetCRC32(target->GetName(), strlen(target->GetName()));
-
-	char buf[64];
-	snprintf(buf, sizeof(buf), "%u:%u", dw1, dw2);
-	DWORD dwComplex = GetCRC32(buf, strlen(buf));
-
-	m_set_requestToAdd.insert(dwComplex);
+	m_set_requestToAdd.emplace(ch->GetName(), target->GetName());
 
 	target->ChatPacket(CHAT_TYPE_COMMAND, "messenger_auth %s", ch->GetName());
 }
 
 void MessengerManager::AuthToAdd(MessengerManager::keyA account, MessengerManager::keyA companion, bool bDeny)
 {
-	DWORD dw1 = GetCRC32(companion.c_str(), companion.length());
-	DWORD dw2 = GetCRC32(account.c_str(), account.length());
-
-	char buf[64];
-	snprintf(buf, sizeof(buf), "%u:%u", dw1, dw2);
-	DWORD dwComplex = GetCRC32(buf, strlen(buf));
-
-	if (m_set_requestToAdd.find(dwComplex) == m_set_requestToAdd.end())
+	if (m_set_requestToAdd.erase({companion, account}) == 0)
 	{
 		sys_log(0, "MessengerManager::AuthToAdd : request not exist %s -> %s", companion.c_str(), account.c_str());
 		return;
 	}
-
-	m_set_requestToAdd.erase(dwComplex);
 
 	if (!bDeny)
 	{
