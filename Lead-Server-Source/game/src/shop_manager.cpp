@@ -262,7 +262,7 @@ void CShopManager::Buy(LPCHARACTER ch, BYTE pos)
 	}
 }
 
-void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, ItemStackType bCount)
+void CShopManager::Sell(LPCHARACTER ch, ItemCellType bCell, ItemStackType bCount)
 {
 	if (!ch->GetShop())
 		return;

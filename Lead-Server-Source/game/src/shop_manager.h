@@ -23,7 +23,7 @@ public:
 	void	StopShopping(LPCHARACTER ch);
 
 	void	Buy(LPCHARACTER ch, BYTE pos);
-	void	Sell(LPCHARACTER ch, BYTE bCell, ItemStackType bCount=0);
+	void	Sell(LPCHARACTER ch, ItemCellType bCell, ItemStackType bCount=0);
 
 	LPSHOP	CreatePCShop(LPCHARACTER ch, TShopItemTable * pTable, BYTE bItemCount);
 	LPSHOP	FindPCShop(DWORD dwVID);

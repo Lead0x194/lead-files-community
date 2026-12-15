@@ -1044,10 +1044,14 @@ int CInputMain::Shop(LPCHARACTER ch, const char * data, size_t uiBytes)
 				if (uiBytes < sizeof(ItemStackType) + sizeof(ItemCellType))
 					return -1;
 
-				ItemCellType bPos = *(c_pData + sizeof(ItemStackType));
+				decode<ItemStackType>(c_pData); // Skip the unused purchase count.
+				const auto bPos = decode<ItemCellType>(c_pData);
+
 				sys_log(1, "INPUT: %s SHOP: BUY %d", ch->GetName(), bPos);
-				CShopManager::instance().Buy(ch, static_cast<BYTE>(bPos));
-				return (sizeof(ItemStackType) + sizeof(ItemCellType));
+				if (bPos <= UINT8_MAX)
+					CShopManager::instance().Buy(ch, static_cast<BYTE>(bPos));
+
+				return sizeof(ItemStackType) + sizeof(ItemCellType);
 			}
 
 		case SHOP_SUBHEADER_CG_SELL:
@@ -1055,11 +1059,11 @@ int CInputMain::Shop(LPCHARACTER ch, const char * data, size_t uiBytes)
 				if (uiBytes < sizeof(ItemCellType) + sizeof(ItemStackType))
 					return -1;
 
-				ItemCellType pos = *(c_pData++);
-				ItemStackType count = *(c_pData);
+				const auto pos = decode<ItemCellType>(c_pData);
+				const auto count = decode<ItemStackType>(c_pData);
 
 				sys_log(0, "INPUT: %s SHOP: SELL2", ch->GetName());
-				CShopManager::instance().Sell(ch, static_cast<BYTE>(pos), count);
+				CShopManager::instance().Sell(ch, pos, count);
 				return sizeof(ItemCellType) + sizeof(ItemStackType);
 			}
 

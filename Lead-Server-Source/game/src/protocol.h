@@ -37,6 +37,15 @@ inline INT decode_4bytes(const void *a)
 	return (*((INT *) a));
 }
 
+template <typename T>
+inline T decode(const char *&data)
+{
+	T value;
+	memcpy(&value, data, sizeof(T));
+	data += sizeof(T);
+	return value;
+}
+
 #define packet_encode(buf, data, len) __packet_encode(buf, data, len, __FILE__, __LINE__)
 
 //#define DEFAULT_PACKET_BUFFER_SIZE 32768
