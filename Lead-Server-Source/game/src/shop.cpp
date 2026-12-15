@@ -237,7 +237,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	if (it->second)	// if other empire, price is triple
 		dwPrice *= 3;
 
-	if (ch->GetGold() < (int) dwPrice)
+	if (ch->GetGold() < dwPrice)
 	{
 		sys_log(1, "Shop::Buy : Not enough money : %s has %lld, price %lld", ch->GetName(), static_cast<long long>(ch->GetGold()), static_cast<long long>(dwPrice));
 		return SHOP_SUBHEADER_GC_NOT_ENOUGH_MONEY;
