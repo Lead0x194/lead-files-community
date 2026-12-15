@@ -2,6 +2,7 @@
 //#include ""
 //#define __WIN32__
 #include <stdio.h>
+#include <cstdlib>
 #include <string>
 #include <map>
 #include <set>
@@ -24,6 +25,7 @@
 typedef unsigned char BYTE;
 typedef unsigned short WORD;
 typedef unsigned long DWORD;
+typedef long long GoldType;
 
 enum EMisc
 {
@@ -188,8 +190,8 @@ typedef struct
 	DWORD	dwWearFlags;
 	DWORD	dwImmuneFlag;
 
-	DWORD       dwGold;
-	DWORD       dwShopBuyPrice;
+	GoldType    dwGold;
+	GoldType    dwShopBuyPrice;
 
 	TItemLimit	aLimits[ITEM_LIMIT_MAX_NUM];
 	TItemApply	aApplies[ITEM_APPLY_MAX_NUM];
@@ -697,8 +699,8 @@ bool Set_Proto_Item_Table(TClientItemTable *itemTable, cCsvTable &csvTable, std:
 	itemTable->dwFlags = get_Item_Flag_Value(csvTable.AsStringByIndex(col++));
 	itemTable->dwWearFlags = get_Item_WearFlag_Value(csvTable.AsStringByIndex(col++));
 	itemTable->dwImmuneFlag = get_Item_Immune_Value(csvTable.AsStringByIndex(col++));
-	itemTable->dwGold = atoi(csvTable.AsStringByIndex(col++));
-	itemTable->dwShopBuyPrice = atoi(csvTable.AsStringByIndex(col++));
+	itemTable->dwGold = std::atoll(csvTable.AsStringByIndex(col++));
+	itemTable->dwShopBuyPrice = std::atoll(csvTable.AsStringByIndex(col++));
 	itemTable->dwRefinedVnum = atoi(csvTable.AsStringByIndex(col++));
 	itemTable->wRefineSet = atoi(csvTable.AsStringByIndex(col++));
 	itemTable->bAlterToMagicItemPct = atoi(csvTable.AsStringByIndex(col++));

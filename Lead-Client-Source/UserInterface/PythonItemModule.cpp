@@ -142,7 +142,7 @@ PyObject * itemGetIBuyItemPrice(PyObject * poSelf, PyObject * poArgs)
 	if (!pItemData)
 		return Py_BuildException("no selected item data");
 
-	return Py_BuildValue("i", pItemData->GetIBuyItemPrice());
+	return PyLong_FromLongLong(pItemData->GetIBuyItemPrice());
 }
 
 PyObject * itemGetISellItemPrice(PyObject * poSelf, PyObject * poArgs)
@@ -152,7 +152,7 @@ PyObject * itemGetISellItemPrice(PyObject * poSelf, PyObject * poArgs)
 	if (!pItemData)
 		return Py_BuildException("no selected item data");
 
-	return Py_BuildValue("i", pItemData->GetISellItemPrice());
+	return PyLong_FromLongLong(pItemData->GetISellItemPrice());
 }
 
 

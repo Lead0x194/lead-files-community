@@ -262,7 +262,8 @@ bool CItemManager::LoadItemTable(const char* c_szFileName)
 
 	CLZObject zObj;
 
-	if (!CLZO::Instance().Decompress(zObj, pbData, s_adwItemProtoKey))
+	if (!CLZO::Instance().Decompress(zObj, pbData, s_adwItemProtoKey) ||
+		zObj.GetSize() != dwElements * sizeof(CItemData::TItemTable))
 	{
 		delete [] pbData;
 		return false;

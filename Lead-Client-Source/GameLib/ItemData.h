@@ -392,8 +392,8 @@ class CItemData
 			DWORD       dwWearFlags;
 			DWORD       dwImmuneFlag;
 						
-			DWORD       dwIBuyItemPrice;			
-			DWORD		dwISellItemPrice;
+			GoldType    dwIBuyItemPrice;
+			GoldType    dwISellItemPrice;
 			
 			TItemLimit  aLimits[ITEM_LIMIT_MAX_NUM];
 			TItemApply  aApplies[ITEM_APPLY_MAX_NUM];
