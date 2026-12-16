@@ -204,7 +204,7 @@ void CPVPManager::Insert(LPCHARACTER pkChr, LPCHARACTER pkVictim)
 	char msg[CHAT_MAX_LEN + 1];
 	snprintf(msg, sizeof(msg), LC_TEXT("%s challenged you to a battle!"), pkChr->GetName());
 
-	pkVictim->ChatPacket(CHAT_TYPE_INFO, msg);
+	pkVictim->ChatPacket(CHAT_TYPE_INFO, "%s", msg);
 	pkChr->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have challenged %s to a battle."), pkVictim->GetName());
 
 	// NOTIFY_PVP_MESSAGE
