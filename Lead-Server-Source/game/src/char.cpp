@@ -2523,6 +2523,9 @@ bool CHARACTER::CanMove() const
 	if (GetMyShop())	// Can't move when the store is open
 		return false;
 
+	if (IsDead())
+		return false;
+
 	// 0.2 You can't move if it's a second ago .
 	/*
 	   if (get_float_time() - m_fSyncTime < 0.2f)
@@ -2535,6 +2538,9 @@ bool CHARACTER::CanMove() const
 bool CHARACTER::Sync(long x, long y)
 {
 	if (!GetSectree())
+		return false;
+
+	if (IsPC() && IsDead())
 		return false;
 
 	LPSECTREE new_tree = SECTREE_MANAGER::instance().Get(GetMapIndex(), x, y);
@@ -2751,6 +2757,9 @@ void CHARACTER::CalculateMoveDuration()
 // Warp If you intended Show will use .
 bool CHARACTER::Move(long x, long y)
 {
+	if (IsPC() && IsDead())
+		return false;
+
 	// No need to move if it's in the same location ( automatic success )
 	if (GetX() == x && GetY() == y)
 		return true;
