@@ -296,7 +296,15 @@ bool CExchange::Check(int * piItemCount)
 
 bool CExchange::CheckSpace()
 {
-	static std::vector s_grids(INVENTORY_PAGE_COUNT, CGrid(INVENTORY_SLOT_WIDTH, INVENTORY_SLOT_HEIGHT));
+	static std::vector<CGrid> s_grids;
+
+	if (s_grids.empty())
+	{
+		s_grids.reserve(INVENTORY_PAGE_COUNT);
+
+		for (int i = 0; i < INVENTORY_PAGE_COUNT; ++i)
+			s_grids.emplace_back(INVENTORY_SLOT_WIDTH, INVENTORY_SLOT_HEIGHT);
+	}
 
 	for (auto& grid: s_grids)
 		grid.Clear();
