@@ -29,6 +29,7 @@
 #include "horsename_manager.h"
 #include "MarkManager.h"
 #include "switchbot.h"
+#include <cstring>
 
 static void _send_bonus_info(LPCHARACTER ch)
 {
@@ -460,7 +461,10 @@ void CInputLogin::CharacterDelete(LPDESC d, const char * data)
 		return;
 	}
 
-	sys_log(0, "PlayerDelete: login: %s index: %d, social_id %s", c_rAccountTable.login, pinfo->index, pinfo->private_code);
+	if (!std::memchr(pinfo->private_code, '\0', sizeof(pinfo->private_code)))
+		return;
+
+	sys_log(0, "PlayerDelete: login: %s index: %d", c_rAccountTable.login, pinfo->index);
 
 	if (pinfo->index >= PLAYER_PER_ACCOUNT)
 	{
