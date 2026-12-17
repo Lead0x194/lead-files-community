@@ -2470,7 +2470,7 @@ void CInputMain::PartyParameter(LPCHARACTER ch, const char * c_pData)
 {
 	TPacketCGPartyParameter * p = (TPacketCGPartyParameter *) c_pData;
 
-	if (ch->GetParty())
+	if (ch->GetParty() && ch->GetParty()->GetLeaderPID() == ch->GetPlayerID())
 		ch->GetParty()->SetParameter(p->bDistributeMode);
 }
 
