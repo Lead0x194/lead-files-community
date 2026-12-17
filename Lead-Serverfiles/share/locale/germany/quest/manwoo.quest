@@ -147,7 +147,7 @@ quest manwoo begin
 			say("bla")
 		end
 		
-		when 9009.chat."About the fish..." with game.get_event_flag("manwoo_start") > 0 and game.get_event_flag("manwoo_start") > 0 and game.get_event_flag("manwoo_time") >= get_global_time() begin
+		when 9009.chat."About the fish..." with game.get_event_flag("manwoo_start") > 0 and game.get_event_flag("manwoo_reward_"..pc.getf("manwoo", "reward")) > 0 and game.get_event_flag("manwoo_time") >= get_global_time() begin
 			say_title("Fisherman's Event")
 			if pc.count_item(game.get_event_flag("manwoo_fish")) < game.get_event_flag("manwoo") then
 				say("You don't have enough fish!")
@@ -159,10 +159,8 @@ quest manwoo begin
 				say_title("Fisherman's Event")
 				local current_amount = pc.getqf("reward")
 				local reward_vnum = game.get_event_flag("manwoo_reward_"..current_amount)
-				if reward_vnum == 0 or reward_vnum == "" then
-					local last_item_vnum = 150
-					say_item_vnum(last_item_vnum)
-					pc.give_item2(last_item_vnum)
+				if reward_vnum == 0 then
+					return
 				else
 					if pc.enough_inventory(reward_vnum) == true then
 						say_item_vnum(reward_vnum)
