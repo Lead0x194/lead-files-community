@@ -980,7 +980,7 @@ ACMD(do_war)
 
 	// Divide the parameters by two
 	char arg1[256], arg2[256];
-	int type = GUILD_WAR_TYPE_FIELD;
+	uint32_t type = GUILD_WAR_TYPE_FIELD;
 	two_arguments(argument, arg1, sizeof(arg1), arg2, sizeof(arg2));
 
 	if (!*arg1)
