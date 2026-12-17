@@ -796,7 +796,7 @@ inline void Print_SPacketGCPackageSDB(FILE* f, const void* data, int size) {
 
 inline void Print_TPacketGCSwitchbot(FILE* f, const void* data, int size) {
     const TPacketGCSwitchbot& p = *(const TPacketGCSwitchbot*)data;
-    fprintf(f, "size=%d subheader=%u slot=%u\n", p.size, p.subheader, p.slot);
+    fprintf(f, "size=%d subheader=%u\n", p.size, p.subheader);
 }
 
 inline void Print_TPacketGCSpecificEffect(FILE* f, const void* data, int size) {

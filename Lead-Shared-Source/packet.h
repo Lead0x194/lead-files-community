@@ -2322,7 +2322,6 @@ struct TPacketGCSwitchbot
 	BYTE header;
 	int size;
 	BYTE subheader;
-	BYTE slot;
 };
 
 struct TSwitchbotUpdateItem
