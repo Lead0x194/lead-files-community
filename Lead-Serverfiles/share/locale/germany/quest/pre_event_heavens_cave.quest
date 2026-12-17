@@ -11,7 +11,7 @@ quest pre_event_heavens_cave begin
 			send_letter("Pre-Event Helper Script") -- tbd
 		end	-- tbd
 		
-		when button or info begin -- tbd
+		when button or info with pc.is_gm() begin -- tbd
 			say_reward("Warning!") -- tbd
 			say("This dialog is not part of the Heavens Cave Pre-Event!!!") -- tbd
 			say("It's purpose is to help in the testing of the event. Only run the script ONCE PER SERVER because it automaticly starts the event which should only be done 1 time!") -- tbd
