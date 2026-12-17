@@ -5260,6 +5260,9 @@ bool CHARACTER::DropItem(TItemPos Cell, ItemStackType bCount)
 	if (!IsValidItemPosition(Cell) || !(item = GetItem(Cell)))
 		return false;
 
+	if (item->IsEquipped())
+		return false;
+
 	if (item->IsExchanging())
 		return false;
 
