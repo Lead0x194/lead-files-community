@@ -286,7 +286,8 @@ int DESC::ProcessInput()
 
 		if (iSizeBuffer > 0)
 		{
-			auto lpBufferDecrypt = buffer_new(iSizeBuffer);
+			TEMP_BUFFER decryptBuffer(iSizeBuffer);
+			auto lpBufferDecrypt = decryptBuffer.getptr();
 
 			const int iSizeAfter = TEA_Decrypt(
 				static_cast<DWORD*>(buffer_write_peek(lpBufferDecrypt)),
