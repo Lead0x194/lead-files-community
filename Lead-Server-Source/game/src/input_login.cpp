@@ -735,7 +735,7 @@ int CInputLogin::GuildSymbolUpload(LPDESC d, const char* c_pData, size_t uiBytes
 
 	int iSymbolSize = p->size - sizeof(TPacketCGGuildSymbolUpload);
 
-	if (iSymbolSize <= 0 || iSymbolSize > 64 * 1024)
+	if (iSymbolSize < 4 || iSymbolSize > 64 * 1024)
 	{
 		// 64k Larger guild symbols cannot be raised.
 		// Disconnect and ignore
@@ -781,9 +781,6 @@ void CInputLogin::GuildSymbolCRC(LPDESC d, const char* c_pData)
 
 		d->BufferedPacket(&GCPacket, sizeof(GCPacket));
 		d->Packet(&pkGS->raw[0], static_cast<int>(pkGS->raw.size()));
-
-		sys_log(0, "SendGuildSymbolHead %02X%02X%02X%02X Size %d", 
-				pkGS->raw[0], pkGS->raw[1], pkGS->raw[2], pkGS->raw[3], pkGS->raw.size());
 	}
 }
 
