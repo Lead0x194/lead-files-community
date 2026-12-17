@@ -129,7 +129,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 		else
 			iPos = m_pGrid->FindBlank(1, item_table->bSize);
 
-		if (iPos < 0)
+		if (iPos < 0 || static_cast<size_t>(iPos) >= m_itemVector.size())
 		{
 			sys_err("not enough shop window");
 			continue;
