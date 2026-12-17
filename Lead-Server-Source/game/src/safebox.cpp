@@ -201,10 +201,14 @@ bool CSafebox::MoveItem(BYTE bCell, BYTE bDestCell, ItemStackType count)
 
 			count = MIN(g_ItemCountLimit - item2->GetCount(), count);
 
-			if (item->GetCount() >= count)
+			if (item->GetCount() == count)
+			{
 				Remove(bCell);
+				M2_DESTROY_ITEM(item);
+			}
+			else
+				item->SetCount(item->GetCount() - count);
 
-			item->SetCount(item->GetCount() - count);
 			item2->SetCount(item2->GetCount() + count);
 
 			sys_log(1, "SAFEBOX: STACK %s %d -> %d %s count %d", m_pkChrOwner->GetName(), bCell, bDestCell, item2->GetName(), item2->GetCount());
