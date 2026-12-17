@@ -179,6 +179,20 @@ void CInputLogin::ChangeName(LPDESC d, const char * data)
 		return;
 	}
 
+	if (p->index >= PLAYER_PER_ACCOUNT)
+	{
+		sys_err("index overflow %d, login: %s", p->index, c_r.login);
+		d->SetPhase(PHASE_CLOSE);
+		return;
+	}
+
+	if (!c_r.players[p->index].dwID)
+	{
+		sys_err("player index not found, login: %s", c_r.login);
+		d->SetPhase(PHASE_CLOSE);
+		return;
+	}
+
 	if (!c_r.players[p->index].bChangeName)
 		return;
 
