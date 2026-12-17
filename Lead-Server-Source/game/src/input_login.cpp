@@ -392,6 +392,9 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 	struct command_player_create * pinfo = (struct command_player_create *) data;
 	TPlayerCreatePacket player_create_packet;
 
+	if (!std::memchr(pinfo->name, '\0', sizeof(pinfo->name)))
+		return;
+
 	sys_log(0, "PlayerCreate: name %s pos %d job %d shape %d",
 			pinfo->name, 
 			pinfo->index, 
