@@ -325,7 +325,7 @@ LPCHARACTER CHARACTER_MANAGER::SpawnMobRandomPosition(DWORD dwVnum, long lMapInd
 	if (test_server)
 		SendNotice(buf);
 
-	sys_log(0, buf);
+	sys_log(0, "%s", buf);
 	return (ch);
 }
 
