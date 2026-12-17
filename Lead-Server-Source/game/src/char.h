@@ -1437,6 +1437,8 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 		// QUEST
 		// 
 	public:
+		bool				IsQuestRunning() const;
+
 		void				SetQuestNPCID(DWORD vid);
 		DWORD				GetQuestNPCID() const { return m_dwQuestNPCVID; }
 		LPCHARACTER			GetQuestNPC() const;

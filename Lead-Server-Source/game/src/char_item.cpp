@@ -6519,6 +6519,12 @@ bool CHARACTER::GiveItem(LPCHARACTER victim, TItemPos Cell)
 	if (!CanHandleItem())
 		return false;
 
+	if (IsQuestRunning())
+	{
+		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot give items while a quest dialog is open."));
+		return false;
+	}
+
 	LPITEM item = GetItem(Cell);
 
 	if (item && !item->IsExchanging())

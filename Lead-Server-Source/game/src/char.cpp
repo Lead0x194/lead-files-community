@@ -5917,6 +5917,11 @@ void CHARACTER::MonsterChat(BYTE bMonsterChatType)
 	PacketAround(buf.read_peek(), buf.size());
 }
 
+bool CHARACTER::IsQuestRunning() const
+{
+	return quest::CQuestManager::instance().GetPCForce(GetPlayerID())->IsRunning();
+}
+
 void CHARACTER::SetQuestNPCID(DWORD vid)
 {
 	m_dwQuestNPCVID = vid;
