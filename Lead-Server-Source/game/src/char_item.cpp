@@ -6538,6 +6538,9 @@ bool CHARACTER::CanReceiveItem(LPCHARACTER from, LPITEM item) const
 	if (IsPC())
 		return false;
 
+	if (GetMapIndex() != from->GetMapIndex())
+		return false;
+
 	// TOO_LONG_DISTANCE_EXCHANGE_BUG_FIX
 	if (DISTANCE_APPROX(GetX() - from->GetX(), GetY() - from->GetY()) > 2000)
 		return false;
