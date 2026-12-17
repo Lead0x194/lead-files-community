@@ -223,8 +223,11 @@ void CItemPriceListTableCache::UpdateList(const TItemPriceListTable* pUpdateList
 		if (tmpvec.size() < sizeAddOldDataSize)
 			sizeAddOldDataSize = tmpvec.size();
 
-		thecore_memcpy(m_data.aPriceInfo + pUpdateList->byCount, &tmpvec[0], sizeof(TItemPriceInfo) * sizeAddOldDataSize);
-		m_data.byCount += static_cast<BYTE>(sizeAddOldDataSize);
+		if (!tmpvec.empty())
+		{
+			thecore_memcpy(m_data.aPriceInfo + pUpdateList->byCount, tmpvec.data(), sizeof(TItemPriceInfo) * sizeAddOldDataSize);
+			m_data.byCount += static_cast<BYTE>(sizeAddOldDataSize);
+		}
 
 		nDeletedNum = static_cast<int>(tmpvec.size() - sizeAddOldDataSize);
 	}
