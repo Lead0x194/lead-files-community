@@ -260,6 +260,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 			// bead of blessing && All-season event 
 			if (item->GetVnum() == 70024 || item->GetVnum() == 70035)
 			{
+				M2_DESTROY_ITEM(item);
 				return SHOP_SUBHEADER_GC_END;
 			}
 		}
