@@ -2380,6 +2380,9 @@ void CInputMain::AnswerMakeGuild(LPCHARACTER ch, const char* c_pData)
 {
 	TPacketCGAnswerMakeGuild* p = (TPacketCGAnswerMakeGuild*) c_pData;
 
+	if (ch->GetLevel() < 40)
+		return;
+
 	if (ch->GetGold() < 200000)
 		return;
 
