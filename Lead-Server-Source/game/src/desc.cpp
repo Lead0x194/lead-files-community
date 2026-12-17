@@ -923,6 +923,9 @@ void DESC::ChatPacket(BYTE type, const char * format, ...)
 	int len = vsnprintf(chatbuf, sizeof(chatbuf), format, args);
 	va_end(args);
 
+	if (len < 0 || len >= static_cast<int>(sizeof(chatbuf)))
+		return;
+
 	struct packet_chat pack_chat;
 
 	pack_chat.header    = HEADER_GC_CHAT;
