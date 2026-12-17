@@ -325,9 +325,7 @@ int check_name_alphabet(const char * str)
 
 	for (tmp = str; *tmp; ++tmp)
 	{
-		if (isdigit(*tmp) || isalpha(*tmp))
-			continue;
-		else
+		if (!isalnum(static_cast<unsigned char>(*tmp)))
 			return 0;
 	}
 
@@ -406,7 +404,7 @@ bool LocaleService_Init(const std::string& c_rstServiceName)
 void LocaleService_TransferDefaultSetting()
 {
 	if (!check_name)
-		check_name = check_name_euckr;
+		check_name = check_name_alphabet;
 
 	if (!is_twobyte)
 		is_twobyte = is_twobyte_euckr;
