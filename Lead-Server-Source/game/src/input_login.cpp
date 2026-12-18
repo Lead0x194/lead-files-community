@@ -29,7 +29,6 @@
 #include "horsename_manager.h"
 #include "MarkManager.h"
 #include "switchbot.h"
-#include <cstring>
 
 static void _send_bonus_info(LPCHARACTER ch)
 {
@@ -392,9 +391,6 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 	struct command_player_create * pinfo = (struct command_player_create *) data;
 	TPlayerCreatePacket player_create_packet;
 
-	if (!std::memchr(pinfo->name, '\0', sizeof(pinfo->name)))
-		return;
-
 	sys_log(0, "PlayerCreate: name %s pos %d job %d shape %d",
 			pinfo->name, 
 			pinfo->index, 
@@ -463,9 +459,6 @@ void CInputLogin::CharacterDelete(LPDESC d, const char * data)
 		sys_err("PlayerDelete: no login data");
 		return;
 	}
-
-	if (!std::memchr(pinfo->private_code, '\0', sizeof(pinfo->private_code)))
-		return;
 
 	sys_log(0, "PlayerDelete: login: %s index: %d", c_rAccountTable.login, pinfo->index);
 
