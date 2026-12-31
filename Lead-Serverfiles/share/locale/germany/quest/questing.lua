@@ -6,8 +6,8 @@
         is_string, is_table, in_table, numlen, string.reverse, num_format,
         numtomoney, math.minmax, n_input, long_input, select2, select3,
         note (Notice Mod), Zeitrechnungen, Autoumbruch in Say, mysql_escape, pc.check_inventory_place,
-        do_for_other, local_pc_setqf, pc.trans, pc.warp_to, local_warp_pc, download,
-        dot, dostr, create_folder, INI-Parser, Ini-Parser (alt),
+        do_for_other, local_pc_setqf, pc.trans, pc.warp_to, local_warp_pc,
+        create_folder, INI-Parser, Ini-Parser (alt),
         csay, Farbcodes, Apache-Funktionen, TS3-Funktionen
 --]]
 
@@ -635,37 +635,6 @@ function local_pc_warp(name, x, y,mid)
     end
     pc.warp_local(mid, x*100, y*100)
     pc.select(t)
-end
-
-
---[[
-    @name   download
-    @author Mijago
-    @descr
-Lädt eine Datei in den Data-Ordner.
---]]
-function download(url) os.execute("cd data && fetch "..url.." && cd ..") end
-
-
---[[
-    @name   dot
-    @author Mijago
-    @descr
-Führt alles Zwischen $ und $ im String aus.
---]]
-function dot(x)
-    return string.gsub(x, "%$(.-)%$", function (s) return loadstring(s)() end) 
-end
-
-
---[[
-    @name   dostr
-    @author Mijago
-    @descr
-Führt einen String als Lua-Befehl aus.
---]]
-function dostr(str)
-    assert(loadstring(str))()
 end
 
 

@@ -2679,15 +2679,22 @@ teleport_area:
 
 		int icount = (int) lua_tonumber(L, 2);
 
-		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, ch->GetDesc()->GetAccountTable().login);
+		const char* login = ch->GetDesc()->GetAccountTable().login;
+		const char* reason = lua_tostring(L, 3);
+		char escapedLogin[LOGIN_MAX_LEN * 2 + 1] = {};
+		std::string escapedReason(strlen(reason) * 2 + 1, '\0');
+		DBManager::instance().EscapeString(escapedLogin, sizeof(escapedLogin), login, strlen(login));
+		DBManager::instance().EscapeString(escapedReason.data(), escapedReason.size(), reason, strlen(reason));
+
+		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, login);
 
 		DBManager::instance().Query("INSERT INTO item_award (login, vnum, count, given_time, why, mall)select '%s', %d, %d, now(), '%s', 1 from DUAL where not exists (select login, why from item_award where login = '%s' and why  = '%s') ;", 
-			ch->GetDesc()->GetAccountTable().login,
+			escapedLogin,
 			dwVnum, 
 			icount, 
-			lua_tostring(L,3),
-			ch->GetDesc()->GetAccountTable().login,
-			lua_tostring(L,3));
+			escapedReason.c_str(),
+			escapedLogin,
+			escapedReason.c_str());
 
 		lua_pushnumber (L, 0);
 		return 1;
@@ -2707,18 +2714,34 @@ teleport_area:
 
 		int icount = (int) lua_tonumber(L, 2);
 
-		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, ch->GetDesc()->GetAccountTable().login);
+		const char* login = ch->GetDesc()->GetAccountTable().login;
+		const char* reason = lua_tostring(L, 3);
+		char escapedLogin[LOGIN_MAX_LEN * 2 + 1] = {};
+		std::string escapedReason(strlen(reason) * 2 + 1, '\0');
+		DBManager::instance().EscapeString(escapedLogin, sizeof(escapedLogin), login, strlen(login));
+		DBManager::instance().EscapeString(escapedReason.data(), escapedReason.size(), reason, strlen(reason));
 
-		DBManager::instance().Query("INSERT INTO item_award (login, vnum, count, given_time, why, mall, socket0, socket1, socket2)select '%s', %d, %d, now(), '%s', 1, %s, %s, %s from DUAL where not exists (select login, why from item_award where login = '%s' and why  = '%s') ;", 
-			ch->GetDesc()->GetAccountTable().login,
+		std::string escapedSockets[3];
+		for (int i = 0; i < 3; ++i)
+		{
+			const char* socket = lua_tostring(L, 4 + i);
+			const size_t length = strlen(socket);
+			escapedSockets[i].resize(length * 2 + 1);
+			DBManager::instance().EscapeString(escapedSockets[i].data(), escapedSockets[i].size(), socket, length);
+		}
+
+		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, login);
+
+		DBManager::instance().Query("INSERT INTO item_award (login, vnum, count, given_time, why, mall, socket0, socket1, socket2)select '%s', %d, %d, now(), '%s', 1, '%s', '%s', '%s' from DUAL where not exists (select login, why from item_award where login = '%s' and why  = '%s') ;",
+			escapedLogin,
 			dwVnum, 
 			icount, 
-			lua_tostring(L,3),
-			lua_tostring(L,4),
-			lua_tostring(L,5),
-			lua_tostring(L,6),
-			ch->GetDesc()->GetAccountTable().login,
-			lua_tostring(L,3));
+			escapedReason.c_str(),
+			escapedSockets[0].c_str(),
+			escapedSockets[1].c_str(),
+			escapedSockets[2].c_str(),
+			escapedLogin,
+			escapedReason.c_str());
 
 		lua_pushnumber (L, 0);
 		return 1;
