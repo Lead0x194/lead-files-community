@@ -393,15 +393,15 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem, bool bWereMine)
 		break;
 	case SWITCHBOT:
 		{
-			LPITEM pOld = m_pointsInstant.pSwitchbotItems[wCell];
-			if (pItem && pOld)
-			{
-				return;
-			}
-
 			if (wCell >= SWITCHBOT_SLOT_COUNT)
 			{
 				sys_err("CHARACTER::SetItem: invalid switchbot item cell %d", wCell);
+				return;
+			}
+
+			LPITEM pOld = m_pointsInstant.pSwitchbotItems[wCell];
+			if (pItem && pOld)
+			{
 				return;
 			}
 
