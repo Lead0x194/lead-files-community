@@ -414,17 +414,22 @@ void CClientManager::QUERY_QUEST_SAVE(CPeer * pkPeer, TQuestTable * pTable, DWOR
 
 	for (int i = 0; i < iSize; ++i, ++pTable)
 	{
+		char escapedName[sizeof(pTable->szName) * 2 + 1];
+		char escapedState[sizeof(pTable->szState) * 2 + 1];
+		CDBManager::instance().EscapeString(escapedName, pTable->szName, strnlen(pTable->szName, sizeof(pTable->szName)));
+		CDBManager::instance().EscapeString(escapedState, pTable->szState, strnlen(pTable->szState, sizeof(pTable->szState)));
+
 		if (pTable->lValue == 0)
 		{
 			snprintf(szQuery, sizeof(szQuery),
 					"DELETE FROM quest%s WHERE dwPID=%d AND szName='%s' AND szState='%s'",
-					GetTablePostfix(), pTable->dwPID, pTable->szName, pTable->szState);
+					GetTablePostfix(), pTable->dwPID, escapedName, escapedState);
 		}
 		else
 		{
 			snprintf(szQuery, sizeof(szQuery),
 					"REPLACE INTO quest%s (dwPID, szName, szState, lValue) VALUES(%d, '%s', '%s', %lld)",
-					GetTablePostfix(), pTable->dwPID, pTable->szName, pTable->szState, (long long) pTable->lValue);
+					GetTablePostfix(), pTable->dwPID, escapedName, escapedState, (long long) pTable->lValue);
 		}
 
 		CDBManager::instance().ReturnQuery(szQuery, QID_QUEST_SAVE, pkPeer->GetHandle(), NULL);
