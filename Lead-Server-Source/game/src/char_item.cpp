@@ -729,7 +729,7 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 			return true;
 		}
 	}
-	return true;
+	return false;
 }
 
 int CHARACTER::GetEmptyInventory(BYTE size) const
