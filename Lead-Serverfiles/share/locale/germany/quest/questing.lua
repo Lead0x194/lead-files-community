@@ -2,12 +2,12 @@
     Questliberweiterung generiert by Mijago
     Link: http://questwriting.mijago.org/questlib/index.php?exec=1&updater=0&b1=1&b2=1&b10=1&b12=1&b23=1&b41=1&b42=1&b43=1&b44=1&b45=1&b46=1&b47=1&b48=1&b49=1&b60=1&b61=1&b101=1&b102=1&b103=1&b104=1&b106=1&b201=1&b301=1&b801=1&b802=1&b803=1&b804=1&b805=1&b806=1&b901=1&b902=1&b903=1&b904=1&b905=1&b1000=1&b1001=1&b1002=1&b1003=1&b1004=1&b2002=1
     Funktionen: 
-        split, mysql_query, mysql_query_old, define, duration, is_number,
+        split, define, duration, is_number,
         is_string, is_table, in_table, numlen, string.reverse, num_format,
         numtomoney, math.minmax, n_input, long_input, select2, select3,
-        note (Notice Mod), Zeitrechnungen, Autoumbruch in Say, mysql_escape, account.set_pw, pc.check_inventory_place,
+        note (Notice Mod), Zeitrechnungen, Autoumbruch in Say, mysql_escape, pc.check_inventory_place,
         do_for_other, local_pc_setqf, pc.trans, pc.warp_to, local_warp_pc, download,
-        dot, dostr, wartungsmodus, create_folder, INI-Parser, Ini-Parser (alt),
+        dot, dostr, create_folder, INI-Parser, Ini-Parser (alt),
         csay, Farbcodes, Apache-Funktionen, TS3-Funktionen
 --]]
 
@@ -34,97 +34,6 @@ function split(str, delim, maxNb)
     end
     if nb ~= maxNb then result[nb + 1] = string.sub(str, lastPos) end
     return result
-end
-
-
---[[
-    @name   mysql_query
-    @author Mijago
-    @needs  split
-    @descr
-Mysql-Funktion der neuesten Generation.
---]]
-mysql_query = function(query)
-    if not pre then
-        local rt = io.open('CONFIG','r'):read('*all')
-        pre,_= string.gsub(rt,'.+PLAYER_SQL:%s(%S+)%s(%S+)%s(%S+)%s(%S+).+','-h%1 -u%2 -p%3 -D%4')
-    end
-    math.randomseed(os.time())
-    local fi,t,out = 'mysql_data_'..math.random(10^9)+math.random(2^4,2^10),{},{}
-    --os.execute('mysql '..pre..' --e='..string.format('%q',query)..' > '..fi) -- für MySQL51
-    os.execute('mysql '..pre..' -e'..string.format('%q',query)..' > '..fi) -- für MySQL55
-    for av in io.open(fi,'r'):lines() do table.insert(t,split(av,'\t')) end; os.remove(fi);
-    for i = 2, table.getn(t) do table.foreach(t[i],function(a,b)
-        out[i-1]               = out[i-1] or {}
-        out[i-1][a]            = tonumber(b) or b or 'NULL'
-        out[t[1][a]]           = out[t[1][a]] or {}
-        out[t[1][a]][i-1]      = tonumber(b) or b or 'NULL'
-    end) end
-    return out
-end
-
-
---[[
-    @name   mysql_query_old
-    @author Mijago
-    @needs  split
-    @descr
-Die Alte Version der MySQL-Query-Funktion.
---]]
-local ql = {
-    ["user"] = "root",
-    ["pass"] = "",
-    ["ip"] = "localhost",
-    ["db"]    = "player"
-}
-function mysql_query_old(query,user,pass,db,ip)
-    local pre = ''
-    if query == '' or query == nil then
-        error("Query muss gesetzt sein!")
-    end
-    user = user or ql.mysql["user"]
-    pass = pass or ql.mysql["pass"]
-    ip = ip or ql.mysql["ip"]
-    if user ~= '' and user ~= nil then pre = pre..' -u'..user end
-    if pass ~= '' and pass ~= nil then pre = pre..' -p'..pass end
-    if db ~= '' and db ~= nil then pre = pre..' -D'..db end
-    if ip ~= '' and ip ~= nil then pre = pre..' -h'..ip end
-    math.randomseed(os.time()); local rand = math.random(0,10^7) -- Erstellen der Pfadvariable
-    local path = 'data/mysql_output_'..os.time()..'_'..rand..'_'..pc.get_vid()
-    os.execute ("mysql "..pre.." --e=\""..query.."\" > "..path) -- Laden und Auflisten der Dateiinhalte
-    local fi,q = io.open(path,"r"),{["l"] = {},["out"]={}}
-    if fi == nil then
-        return "ERROR"
-    end
-    for line in fi:lines() do table.insert(q.l,(split(line,"\t"))) end
-    os.remove(path)
-    if type(q.l[1]) ~= "table" then 
-        return "ERROR"
-        --error("Fehler bei der MySQL Verbindung oder bei der Rückgabe! Abbruch!")
-    end
-    local ix = 0
-    table.foreachi(q.l,function(i,l)
-        if i > 1 then table.foreach(l,function(i2,l2)
-            if q.out[q.l[1][i2]] == nil then q.out[q.l[1][i2]] = {} end
-            local c =  tonumber(l2)
-            if type(c) == "number" and l2 == tostring(c) then
-                q.out[q.l[1][i2]][i-1] = c
-            else
-                q.out[q.l[1][i2]][i-1] = l2
-            end
-        end) end
-    end)
-    -- ENDE der eigentlichen MySQL-Funktion
-    -- START Zusatz: Hanashi-Kompatibilität & Fehlerbehandlung
-    q.out.__data = q.l[1]
-    setmetatable(q.out, { __index = function(a,b) 
-        if type(b) == "number" then
-            return (a[a.__data[b]] or {"ERROR"})
-        end
-        return "ERROR"
-        --error("Fehler bei Indexierung: Index "..b.." ist nicht vorhanden!")
-    end})
-    return q.out
 end
 
 
@@ -612,26 +521,6 @@ end
 
 
 --[[
-    @name   account.set_pw
-    @author Mijago; Idee von Benhero
-    @needs  mysql_query
-    @descr
-Funktion zum Ändern des Nutzerpasswortes.
-Angabe des Accounts kann weggelassen werden, als Accountname oder als Account ID angegeben werden.
---]]
-account = account or {}
-function account.set_pw(pw,ac)
-    if pw == nil then error("Fehler... Passwort muss gesetzt werden!") end
-    local ac = ac or pc.get_account_id() 
-    if type(ac) == "string" then
-        mysql_query("UPDATE player.player,account.account SET account.password = password("..string.format('%q',pw)..") WHERE account.id = player.account_id and player.name = '"..ac.."' LIMIT 1")
-    elseif type(ac) == "number" then
-        mysql_query("UPDATE account.account SET account.password = password("..string.format('%q',pw)..") WHERE account.id = "..ac)
-    end
-end 
-
-
---[[
     @name   pc.check_inventory_place
     @author Mijago
     @descr
@@ -777,22 +666,6 @@ Führt einen String als Lua-Befehl aus.
 --]]
 function dostr(str)
     assert(loadstring(str))()
-end
-
-
---[[
-    @name   wartungsmodus
-    @author Mijago
-    @needs  mysql_query
-    @descr
-Versetzt alle Accounts (außer GM-Accounts) in einen "Wartungsmodus" und wieder zurück.
---]]
-function wartungsmodus(v)
-    if v == 1 or v == true then
-        mysql_query("UPDATE account.account SET account.status = 'SHUTDOWN' WHERE status = 'OK' and account.login NOT IN (SELECT mAccount FROM common.gmlist);")
-    else
-        mysql_query("UPDATE account.account SET account.status = 'OK' WHERE status = 'SHUTDOWN' and account.login NOT IN (SELECT mAccount FROM common.gmlist);")
-    end
 end
 
 
